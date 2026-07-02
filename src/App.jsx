@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import PatientCard from "./PatientCard";
+import PatientCard from "./Components/PatientCard";
 import Sidebar from './Components/Sidebar';
 
 import './App.css'
@@ -22,12 +22,14 @@ function App() {
 
   return (
     <>
-      <section id="center">
-        <div className="flex h-screen">
-          <Sidebar query={query} setQuery={setQuery} />
-          <PatientCard patients={filteredPatients} />
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 ">
+        <div class="bg-slate-100 p-8 md:col-span-1">
+          <Sidebar query={query} setQuery={setQuery} patients={filteredPatients}/>
         </div>
-      </section>
+        <div class="bg-white p-8 md:col-span-3 shadow">          
+        <PatientCard patients={filteredPatients} />
+        </div>
+      </div>
     </>
   )
 }

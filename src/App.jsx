@@ -5,6 +5,7 @@ import Sidebar from './Components/Sidebar';
 function App() {
   const [patients, setPatients] = useState([]); // because data is fetched from API
   const [query, setQuery] = useState(''); // query is what is typed in search bar
+  const [selectedPatient, setSelectedPatient] = useState(null); // because data is fetched from API
 
 
   useEffect(() => {
@@ -22,12 +23,18 @@ function App() {
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 ">
+
         <div className="bg-slate-100 p-8 md:col-span-1">
-          <Sidebar query={query} setQuery={setQuery} patients={filteredPatients}/>
+          <Sidebar query={query} setQuery={setQuery} 
+          patients={filteredPatients} 
+          selectedPatient = {selectedPatient} 
+          setselectedPatient = {setselectedPatient} />
         </div>
+
         <div className="bg-white p-8 md:col-span-3 shadow">          
-        <PatientCard patients={filteredPatients} />
+        <PatientCard patients={filteredPatients} selectedPatient={selectedPatient} />
         </div>
+
       </div>
     </>
   )
